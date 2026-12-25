@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fırın Defteri</title>
+<meta name="claude:search" content="A Turkish-language oven settings finder. Search a dish or browse picture categories to see heating mode, temperature, time and shelf on a drawing of the oven's own knobs. Also keeps a shared family notebook of recipes, notes and favourites, saved to the site's GitHub repository when hosted there. Works like a phone app; cherry red and butter yellow.">
+<meta name="theme-color" content="#8c1236">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a11);--ink:light-dark(#2b0d17,#fbeae6);--soft:light-dark(#735460,#c9a3ad);--line:light-dark(#ecdde1,#46202c);--field:light-dark(#fbf1f0,#2c121b);--red:#8c1236;--link:light-dark(#8c1236,#ff9db0);--butter:#ffd15c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:30px 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn.b{background:var(--field);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--red);color:#fff;padding:14px 0 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:6px;min-height:44px}
+.top h1{font-size:24px;flex:1}
+.home .top h1{font-size:34px}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+#geri{margin-left:-10px}.home #geri{display:none}
+.ara{position:relative;margin-top:8px}
+.ara input{width:100%;height:50px;border:0;border-radius:14px;background:#fff;color:#2b0d17;padding:0 48px 0 46px;font-size:17px}
+.ara input::placeholder{color:#806570}.ara input::-webkit-search-cancel-button{display:none}
+.ara>svg{position:absolute;left:13px;top:13px;color:#8c1236}
+#sil{position:absolute;right:3px;top:3px;color:#8c1236}
+main{padding-block:0 70px}
+
+.fav{display:flex;gap:10px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.fav a{flex:none;width:176px;background:var(--butter);color:#2b0d17;border-radius:14px;padding:12px 14px;text-decoration:none}
+.fav b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.fav span{font-size:15px;display:flex;align-items:center;gap:6px;margin-top:4px}
+.kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 10px}
+.kat a{text-decoration:none;font-weight:500;line-height:1.25;font-size:15px}
+.pic{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:7px;background:var(--field)}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.kapak{height:170px;margin:0 -16px;position:relative;overflow:hidden}
+.kapak .pic{aspect-ratio:auto;height:100%;border-radius:0;margin:0}
+.kapak label{position:absolute;right:12px;bottom:12px;background:#fff;color:#2b0d17;border-radius:12px;padding:0 14px;height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+label:focus-within{outline:3px solid var(--butter);outline-offset:2px}
+
+.ls{list-style:none;margin:0;padding:0}
+.ls a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:62px}
+.ls b{font-weight:600;display:block;line-height:1.25}.ls small{font-size:14px;color:var(--soft);display:block}
+.ls .n{text-align:right;font-weight:600;white-space:nowrap}
+.ls .n small{font-weight:400}
+.oneri{background:var(--field);border-radius:14px;padding:14px 16px;margin-top:18px}
+
+.bas{display:flex;align-items:flex-start;gap:8px;padding-top:20px}.bas h2{flex:1;margin:0;font-size:28px;padding-top:4px}
+.star{color:var(--link)}.star[aria-pressed=true] path{fill:var(--butter);stroke:#b98200}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--field);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.panel{margin-top:16px;border-radius:18px;background:linear-gradient(#e6e4e2,#cfccc9);color:#241c1e;padding:14px 10px 14px;overflow:hidden}
+.kn{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:520px;margin:auto}
+.kn>div{text-align:center}.kn svg{width:100%;height:auto}
+.kn b{display:block;font-size:18px;line-height:1.2;font-weight:600}.kn .c{font-size:27px;line-height:1.1;white-space:nowrap;letter-spacing:-.01em}
+.led{background:#120a0c;color:#ff5a4d;border-radius:10px;max-width:500px;margin:14px auto 0;text-align:center;font-size:29px;font-weight:600;padding:9px;line-height:1.2;font-variant-numeric:tabular-nums}
+.alt{margin:8px auto 0;text-align:center;font-weight:500;line-height:1.3}
+.cav{background:#2a2022;border-radius:12px;max-width:500px;margin:12px auto 0}
+.cav svg{width:100%;height:auto}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:16px 0 0}
+dt,dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);padding-right:18px}dd{font-weight:500}
+
+form{display:grid;gap:18px;padding-top:20px}form h2{margin:0;font-size:28px}
+.f{display:grid;gap:6px;border:0;padding:0;margin:0}.f>span,.f>label,legend{font-weight:600;padding:0}
+.f legend{margin-bottom:6px}
+.f input:not([type=checkbox],[type=radio],[type=file]),select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid light-dark(#b99aa4,#7c4a59);background:var(--bg);padding:10px 12px;font-size:16px}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chk{position:relative;display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;border-radius:12px;background:var(--field);line-height:1.2;cursor:pointer;font-size:15px}
+.chk input{position:absolute;opacity:0}.chk:has(:checked){background:var(--red);color:#fff}.chk svg{flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#2b0d17;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:9;box-shadow:0 6px 24px #0006}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:15px}
+</style>
+</head>
+<body class="home">
+<header><div class="w">
+  <div class="top">
+    <button class="ic" id="geri" aria-label="Geri"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1>Fırın Defteri</h1>
+  </div>
+  <div class="ara" role="search">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="search" placeholder="Ne pişiriyorsun?" aria-label="Yemek ara" autocomplete="off" enterkeyhint="search">
+    <button class="ic" id="sil" aria-label="Aramayı temizle" hidden><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  </div>
+</div></header>
+<main class="w" id="m"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="veri.js"></script>
+<script src="resimler.js"></script>
+<script src="esitle.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
